@@ -1,0 +1,69 @@
+ibawi-forge/
+├─ README.md
+├─ .env.example
+├─ docker-compose.yml              # opcional (db local / dev)
+│
+├─ backend/
+│  ├─ app/
+│  │  ├─ main.py                   # FastAPI + python-socketio ASGI (REST + WS)
+│  │  ├─ config.py                 # carga de env
+│  │  ├─ db.py                     # cliente Supabase/PG, SET app.tenant_id por request
+│  │  ├─ auth/                     # JWT, hashing, roles, dependencias de seguridad
+│  │  ├─ middleware/               # tenant scope, rate limit, CORS
+│  │  ├─ realtime/                 # socket.io gateway, rooms por tenant, eventos
+│  │  ├─ routers/
+│  │  │  ├─ auth.py
+│  │  │  ├─ tenants.py
+│  │  │  ├─ webhook.py             # contrato universal v1.0 + normalizador de alias
+│  │  │  ├─ orders.py
+│  │  │  ├─ analytics.py
+│  │  │  ├─ catalog.py
+│  │  │  ├─ contacts.py
+│  │  │  ├─ packs.py               # install-pack, listado
+│  │  │  ├─ demo.py                # /demo/* (público)
+│  │  │  └─ copilot.py             # threads, message (stream), actions/confirm
+│  │  ├─ forge/
+│  │  │  ├─ provisioner.py         # install_pack()  (doc 05)
+│  │  │  ├─ n8n_generator.py       # mapper Set + HTTP Request (porta la skill)
+│  │  │  ├─ demo_generator.py      # Anthropic gen + saneo JSON (doc 07)
+│  │  │  └─ copilot/
+│  │  │     ├─ agent.py            # lazo tool-use (doc 06)
+│  │  │     ├─ tools.py            # 8 herramientas, tenant forzado
+│  │  │     └─ guardrails.py       # confirmación, límites, auditoría
+│  │  └─ services/                 # exports xlsx, correo, callbacks n8n
+│  ├─ tests/                       # un test por criterio de aceptación
+│  └─ requirements.txt
+│
+├─ frontend/
+│  ├─ index.html
+│  ├─ vite.config.js
+│  ├─ src/
+│  │  ├─ main.jsx
+│  │  ├─ App.jsx
+│  │  ├─ theme/ibawi.css           # tokens de marca (:root)
+│  │  ├─ lib/socket.js             # socket.io estable (autoConnect:false, ref estable)
+│  │  ├─ lib/api.js
+│  │  ├─ context/                  # auth, tenant
+│  │  ├─ pages/
+│  │  │  ├─ Login.jsx
+│  │  │  ├─ Dashboard.jsx          # pedidos en vivo, estado del bot
+│  │  │  ├─ Kanban.jsx
+│  │  │  ├─ Conversations.jsx
+│  │  │  ├─ Analytics.jsx
+│  │  │  ├─ Superadmin.jsx
+│  │  │  ├─ Copilot.jsx            # chat con streaming + acciones pendientes
+│  │  │  └─ demo/Demo.jsx          # dashboard demo público + stream simulado
+│  │  └─ components/               # Toast, NotificationBell, OrderDetailPanel (dinámico), charts
+│  └─ package.json
+│
+├─ packs/                          # librería de Vertical Packs (JSON versionado)
+│  ├─ restaurant.v1.json
+│  ├─ barbershop.v1.json
+│  └─ clinic.v1.json
+│
+├─ migrations/
+│  ├─ 0001_core_and_forge.sql      # DDL del doc 03
+│  ├─ 0002_rls.sql                 # políticas RLS
+│  └─ 0003_seed_packs.sql          # inserta los 3 packs de fábrica
+│
+└─ docs/                           # copia de ibawi-forge-spec/ como referencia viva
