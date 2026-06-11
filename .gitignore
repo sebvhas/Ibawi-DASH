@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Entorno / secretos
+.env
+
+# Bases de datos locales
+*.db
+*.sqlite
+
+# Uploads locales (dev)
+backend/uploads/
+
+# Node (apps futuras)
+node_modules/
+dist/
+
+# SO / editores
+.DS_Store
+.idea/
+.vscode/

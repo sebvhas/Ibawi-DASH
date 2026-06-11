@@ -1,0 +1,127 @@
+/* ============================================================
+   SUMA — Design tokens
+   Warm, calm, artisanal-modern loyalty system.
+   Light is primary; dark is a coherent secondary.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+
+:root {
+  /* ---- Surfaces ---- */
+  --bg-base: #FAF7F2;        /* warm cream */
+  --bg-surface: #FFFFFF;     /* cards, elevated */
+  --bg-surface-alt: #F2EDE6; /* chips, secondary */
+
+  /* ---- Brand ---- */
+  --primary: #5C8A6B;        /* sage green */
+  --primary-dark: #3F6650;   /* pressed / on-light text */
+  --primary-soft: #E3EDE5;   /* soft accent fills, badges */
+
+  --accent: #C97B5A;         /* terracotta — points, rewards */
+  --accent-dark: #A85F40;
+  --accent-soft: #F5E5DC;
+
+  /* ---- Text ---- */
+  --text-primary: #2B2925;   /* warm charcoal */
+  --text-secondary: #6E6760;
+  --text-muted: #A39C93;
+  --text-on-primary: #FFFFFF;
+  --text-on-accent: #FFFFFF;
+
+  /* ---- Lines ---- */
+  --border: #E8E1D7;
+  --border-strong: #D9D0C3;
+
+  /* ---- Semantic ---- */
+  --success: #5C8A6B;
+  --success-soft: #E3EDE5;
+  --warning: #D8A24A;
+  --warning-soft: #F7ECD6;
+  --error: #C25B4E;
+  --error-soft: #F6E0DC;
+
+  /* ---- Tiers ---- */
+  --tier-bronce: #B08458;
+  --tier-bronce-soft: #EFE3D6;
+  --tier-plata: #9CA3A8;
+  --tier-plata-soft: #ECEEF0;
+  --tier-oro: #D4A745;
+  --tier-oro-soft: #F6ECCF;
+
+  /* ---- Radii ---- */
+  --r-input: 12px;
+  --r-card: 20px;
+  --r-sheet: 28px;
+  --r-qr: 24px;
+  --r-pill: 999px;
+
+  /* ---- Shadows (very soft, diffuse) ---- */
+  --shadow-sm: 0 2px 8px rgba(43,41,37,0.04);
+  --shadow-md: 0 8px 24px rgba(43,41,37,0.06);
+  --shadow-lg: 0 16px 40px rgba(43,41,37,0.10);
+  --shadow-pop: 0 24px 60px rgba(43,41,37,0.16);
+
+  /* ---- Spacing scale (8px base) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-base: #1C1A17;
+  --bg-surface: #26231F;
+  --bg-surface-alt: #312D28;
+
+  --primary: #7DA98A;
+  --primary-dark: #9DC2A8;
+  --primary-soft: #2C3A30;
+
+  --accent: #D6926F;
+  --accent-dark: #E0A789;
+  --accent-soft: #3A2E27;
+
+  --text-primary: #F1ECE4;
+  --text-secondary: #B5ADA2;
+  --text-muted: #807A71;
+  --text-on-primary: #15140F;
+  --text-on-accent: #1C1A17;
+
+  --border: #38332D;
+  --border-strong: #463F37;
+
+  --success: #7DA98A;
+  --success-soft: #2C3A30;
+  --warning: #D8A24A;
+  --warning-soft: #3A3220;
+  --error: #D27A6E;
+  --error-soft: #3A2723;
+
+  --tier-bronce: #C49870;
+  --tier-bronce-soft: #352B22;
+  --tier-plata: #AEB4B9;
+  --tier-plata-soft: #2E3236;
+  --tier-oro: #E0BC5E;
+  --tier-oro-soft: #38301C;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.20);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.28);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.36);
+  --shadow-pop: 0 24px 60px rgba(0,0,0,0.45);
+
+  color-scheme: dark;
+}
+
+/* ---- Type scale helpers ---- */
+.t-display { font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.t-h1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.015em; }
+.t-h2 { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.t-body { font-size: 16px; line-height: 24px; font-weight: 400; }
+.t-body-strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+.t-caption { font-size: 13px; line-height: 18px; font-weight: 500; }
+.t-micro { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; }
+.t-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+* { box-sizing: border-box; }

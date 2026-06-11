@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suma — Mapa de navegación</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font); color: var(--text-primary);
+    background:
+      radial-gradient(1200px 700px at 18% -8%, rgba(92,138,107,0.10), transparent 60%),
+      radial-gradient(1100px 700px at 100% 110%, rgba(201,123,90,0.10), transparent 55%),
+      var(--bg-base);
+    padding: 48px 40px 80px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 6px; }
+  .sub { font-size: 16px; color: var(--text-secondary); margin: 0 0 40px; max-width: 620px; line-height: 1.55; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 40px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .dot { width: 12px; height: 12px; border-radius: 4px; }
+  .flowtitle { display: flex; align-items: center; gap: 12px; margin: 8px 0 22px; }
+  .flowtitle h2 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .badge { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  .lane { display: flex; flex-direction: column; gap: 30px; margin-bottom: 56px; }
+  .row { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; }
+  .group { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+  .group-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .nodes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .node {
+    display: flex; align-items: center; gap: 9px; padding: 11px 15px; border-radius: 13px;
+    background: var(--bg-base); border: 1.5px solid var(--border); font-size: 14px; font-weight: 700;
+    color: var(--text-primary); white-space: nowrap;
+  }
+  .node .ic { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .node.star { border-color: var(--accent); background: var(--accent-soft); }
+  .node.entry { border-color: var(--primary); background: var(--primary-soft); }
+  .arrow-row { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-muted); margin: 4px 0; }
+  .seq { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .seq .arr { color: var(--primary); font-size: 20px; font-weight: 700; }
+  .colcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 18px; box-shadow: var(--shadow-sm); }
+  .card h3 { font-size: 15px; font-weight: 800; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+  .step-num { width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+  .note { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Suma — Mapa de navegación</h1>
+  <p class="sub">Cómo se conectan las pantallas de las dos apps. La <strong>App Cliente</strong> es cálida y aspiracional; la <strong>App Negocio</strong> prioriza velocidad en caja (flujo de 3 pasos máximo).</p>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--primary)"></span>Punto de entrada / acción principal</span>
+    <span><span class="dot" style="background:var(--accent)"></span>Pantalla estrella</span>
+    <span><span class="dot" style="background:var(--border-strong)"></span>Pantalla estándar</span>
+  </div>
+
+  <!-- CLIENTE -->
+  <div class="flowtitle">
+    <span class="badge" style="background:var(--accent-soft);color:var(--accent-dark)">App Cliente</span>
+    <h2>Autenticación</h2>
+  </div>
+  <div class="lane">
+    <div class="group">
+      <div class="group-label">Punto de entrada (antes del switch Cliente/Negocio)</div>
+      <div class="seq">
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">●</span>Splash</span><span class="arr">→</span>
+        <span class="node">Onboarding (3 slides)</span><span class="arr">→</span>
+        <span class="node">Auth landing</span>
+      </div>
+      <div class="note">Splash auto-avanza (~2&nbsp;s). Onboarding: «Acumula» · «Canjea» · «Tu QR siempre contigo», con Saltar e indicadores. El switch Cliente/Negocio aparece solo tras autenticarse.</div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Crear cuenta</div>
+      <div class="seq">
+        <span class="node">Auth landing</span><span class="arr">→</span>
+        <span class="node">Registro</span><span class="arr">→</span>
+        <span class="node">Verificación OTP</span><span class="arr">→</span>
+        <span class="node star"><span class="ic" style="background:var(--accent);color:#fff">🎁</span>Regalo de bienvenida</span><span class="arr">→</span>
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">▲</span>Home</span>
+      </div>
+      <div class="note">Registro: nombre, apellido, correo, teléfono, contraseña (ver/ocultar), fecha de nacimiento, código de referido (opcional) y términos — con validación en vivo, error por campo y botón en estado cargando. OTP de 6 dígitos con contador y reenviar. El regalo (+200 pts) se acredita y aterriza en el Home con el QR ya generado.</div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Iniciar sesión & recuperación</div>
+      <div class="seq">
+        <span class="node">Auth landing</span><span class="arr">→</span>
+        <span class="node">Inicio de sesión</span><span class="arr">→</span>
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">▲</span>Home</span>
+        <span style="width:24px"></span>
+        <span class="node">Recuperar — enviar enlace</span><span class="arr">→</span>
+        <span class="node">Revisa tu correo</span><span class="arr">→</span>
+        <span class="node">Nueva contraseña</span><span class="arr">→</span>
+        <span class="node">Inicio de sesión</span>
+      </div>
+      <div class="note">«Olvidé mi contraseña» se ramifica desde Inicio de sesión. Cerrar sesión (Perfil) regresa al Auth landing.</div>
+    </div>
+  </div>
+
+  <!-- CLIENTE NUCLEO -->
+  <div class="flowtitle">
+    <span class="badge" style="background:var(--accent-soft);color:var(--accent-dark)">App Cliente</span>
+    <h2>Núcleo del consumidor (ya autenticado)</h2>
+  </div>
+  <div class="lane">
+    <div class="group">
+      <div class="group-label">Núcleo — barra de pestañas</div>
+      <div class="nodes">
+        <span class="node star"><span class="ic" style="background:var(--accent);color:#fff">★</span>Home / Dashboard</span>
+        <span class="node">Recompensas</span>
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">▣</span>Mi QR</span>
+        <span class="node">Historial</span>
+        <span class="node">Perfil</span>
+      </div>
+      <div class="note">Las 5 pestañas siempre accesibles. «Mi QR» destaca al centro — es la pantalla que se muestra en caja.</div>
+    </div>
+
+    <div class="colcards">
+      <div class="card"><h3>Desde Home →</h3><p>Carrusel de promociones → <strong>Detalle de promoción</strong>. Atajos a Recompensas e Historial. Banner de cumpleaños/bienvenida → Recompensas.</p></div>
+      <div class="card"><h3>Canje ★</h3><p>Recompensas → Detalle → <strong>hoja de confirmación</strong> → <strong>Éxito con código QR</strong> para mostrar en caja.</p></div>
+      <div class="card"><h3>Historial</h3><p>Lista filtrable (todo / ganados / canjeados) → <strong>Detalle de transacción</strong> con saldo después.</p></div>
+      <div class="card"><h3>Perfil →</h3><p>Centro de cuenta con accesos agrupados en <strong>Actividad</strong>, <strong>Cuenta</strong> y <strong>Soporte</strong>.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Perfil · pantallas secundarias</div>
+      <div class="nodes">
+        <span class="node star"><span class="ic" style="background:var(--accent);color:#fff">★</span>Pagar con puntos → confirmación con código QR</span>
+        <span class="node">Niveles (umbrales + progreso actual)</span>
+        <span class="node">Invita y gana (código + compartir)</span>
+        <span class="node">Notificaciones (nuevas / anteriores · vacío)</span>
+        <span class="node">Editar perfil (validación · guardar)</span>
+        <span class="node">Ajustes (push · idioma · privacidad · eliminar)</span>
+        <span class="node">Ayuda / FAQ (buscador · acordeón)</span>
+        <span class="node">Acerca de / Términos</span>
+      </div>
+      <div class="note">Pagar con puntos: ingresar/escanear ticket → slider de puntos con equivalencia en vivo (1 pt = $1) → confirmación. Ajustes incluye el selector de idioma (ES/EN/FR) sincronizado con toda la app. Eliminar cuenta y cerrar sesión regresan al Auth landing.</div>
+    </div>
+  </div>
+
+  <!-- STAFF -->
+  <div class="flowtitle">
+    <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark)">App Negocio</span>
+    <h2>Operación en caja · 3 pasos</h2>
+  </div>
+  <div class="lane">
+    <div class="group">
+      <div class="group-label">Entrada</div>
+      <div class="seq">
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">●</span>Login staff / PIN</span><span class="arr">→</span>
+        <span class="node star"><span class="ic" style="background:var(--accent);color:#fff">★</span>Dashboard del día</span>
+      </div>
+    </div>
+
+    <div class="colcards">
+      <div class="card"><h3><span class="step-num">1</span>Escanear</h3><p>Cámara con marco guía → o ingresar nº de membresía manual si falla la cámara.</p></div>
+      <div class="card"><h3><span class="step-num">2</span>Cliente encontrado</h3><p>Nombre, nivel y saldo actual. Dos acciones grandes: <strong>Registrar consumo</strong> o <strong>Canjear puntos</strong>.</p></div>
+      <div class="card"><h3><span class="step-num">3a</span>Registrar consumo</h3><p>Teclado numérico de monto → puntos en vivo (monto ÷ 10). Toggle manual → <strong>Confirmación</strong> con nuevo saldo.</p></div>
+      <div class="card"><h3><span class="step-num">3b</span>Canjear puntos</h3><p>Ingresar puntos, validar saldo → <strong>Confirmación de canje</strong> con saldo restante.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Cierre del ciclo</div>
+      <div class="seq">
+        <span class="node">Confirmación</span><span class="arr">→</span>
+        <span class="node entry"><span class="ic" style="background:var(--primary);color:#fff">↻</span>Atender a otro (vuelve a Escanear)</span>
+      </div>
+    </div>
+
+    <div class="colcards">
+      <div class="card"><h3>Historial del turno</h3><p>Pestaña dedicada con <strong>buscador por cliente</strong> y filtros (todo / ganados / canjeados). Carga con <strong>skeletons</strong>; estado vacío ilustrado. Acumulaciones y canjes diferenciados por ícono.</p></div>
+      <div class="card"><h3>Detalle de transacción</h3><p>Desde cualquier fila del historial: cliente, fecha/hora, monto gastado, puntos otorgados o canjeados, <strong>staff que la registró</strong> y saldo resultante.</p></div>
+      <div class="card"><h3>Ajustes / cierre de turno</h3><p>Datos del staff, resumen del turno, <strong>cerrar turno</strong> (con confirmación) y cerrar sesión. Aquí también vive el acceso demo a los estados de error.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Estados de error · acción de reintento en cada uno</div>
+      <div class="nodes">
+        <span class="node"><span class="ic" style="background:var(--error-soft);color:var(--error)">✕</span>QR no reconocido → Escanear de nuevo / Manual</span>
+        <span class="node"><span class="ic" style="background:var(--warning-soft);color:var(--warning)">✕</span>Cliente no encontrado → Reintentar / Manual</span>
+        <span class="node"><span class="ic" style="background:var(--bg-surface-alt);color:var(--text-secondary)">✕</span>Sin conexión → Reintentar</span>
+        <span class="node"><span class="ic" style="background:var(--error-soft);color:var(--error)">✕</span>No se pudo registrar → Reintentar</span>
+      </div>
+      <div class="note">Disparadores naturales: membresía manual desconocida → «cliente no encontrado»; chips de simulación en Escanear (QR inválido · sin conexión); y acceso demo desde Ajustes.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

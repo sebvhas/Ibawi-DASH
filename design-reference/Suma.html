@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suma — App de Lealtad</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(1200px 700px at 18% -8%, rgba(92,138,107,0.10), transparent 60%),
+      radial-gradient(1100px 700px at 100% 110%, rgba(201,123,90,0.10), transparent 55%),
+      var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  #root { min-height: 100vh; }
+
+  /* ---- animations ---- */
+  @keyframes sumaFall { to { transform: translateY(520px) translateX(var(--drift)) rotate(var(--rot)); opacity: 0; } }
+  @keyframes sumaPop { 0% { transform: scale(0.6); } 65% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes sumaScan { 0%,100% { top: 12px; } 50% { top: calc(100% - 15px); } }
+  @keyframes sumaSpin { to { transform: rotate(360deg); } }
+  @keyframes sumaBlink { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @keyframes sumaShimmer { 100% { transform: translateX(100%); } }
+  .suma-shimmer { position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: sumaShimmer 1.4s infinite; }
+  [data-theme="dark"] .suma-shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent); }
+  @keyframes sumaSlideIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes sumaFadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+  .suma-screen { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .suma-screen { animation: sumaFadeUp .28s cubic-bezier(.2,.8,.2,1); }
+  }
+
+  /* hide scrollbars inside phone */
+  .phone-scroll::-webkit-scrollbar { width: 0; height: 0; }
+  .phone-scroll { scrollbar-width: none; }
+  *::-webkit-scrollbar { height: 6px; width: 6px; }
+  *::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="tweaks-panel.jsx" type="text/babel"></script>
+<script src="icons.jsx" type="text/babel"></script>
+<script src="components.jsx" type="text/babel"></script>
+<script src="client-home.jsx" type="text/babel"></script>
+<script src="client-screens.jsx" type="text/babel"></script>
+<script src="client-extra.jsx" type="text/babel"></script>
+<script src="auth-screens.jsx" type="text/babel"></script>
+<script src="staff-screens.jsx" type="text/babel"></script>
+<script src="staff-extra.jsx" type="text/babel"></script>
+<script src="app.jsx" type="text/babel"></script>
+</body>
+</html>
